@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — WorkBreak</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080812;
+      --surface: #0f0f1a;
+      --surface2: #1a1a2e;
+      --border: rgba(255,255,255,0.07);
+      --accent: #6366f1;
+      --accent2: #10b981;
+      --text: #f1f5f9;
+      --muted: rgba(255,255,255,0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Background blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 500px at 10% 10%, rgba(99,102,241,0.12), transparent),
+        radial-gradient(ellipse 500px 400px at 90% 90%, rgba(16,185,129,0.1), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .logo-text h1 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; }
+    .logo-text p  { font-size: 0.75rem; color: var(--muted); }
+
+    /* Main content */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .page-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #a5b4fc, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .page-meta span::before { content: '·'; margin-right: 6px; opacity: 0.4; }
+    .page-meta span:first-child::before { display: none; }
+
+    /* Summary box */
+    .summary-box {
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .summary-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .section p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+
+    ul.styled {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    ul.styled li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+    ul.styled li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* Permission table */
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+    .perm-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .perm-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: rgba(255,255,255,0.7);
+      vertical-align: top;
+    }
+    .perm-table tr:last-child td { border-bottom: none; }
+    .perm-name {
+      font-weight: 600;
+      color: #a5b4fc;
+      white-space: nowrap;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer strong { color: rgba(255,255,255,0.5); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">⏳</div>
+      <div class="logo-text">
+        <h1>WorkBreak</h1>
+        <p>Pausas Laborales Inteligentes</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-title">Política de Privacidad</div>
+    <div class="page-meta">
+      <span>Versión 1.0.0</span>
+      <span>Desarrollada por Ángel Vicedo</span>
+      <span>Última actualización: marzo 2026</span>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-icon">🔒</div>
+      <div>
+        <strong>Resumen:</strong> WorkBreak no recopila, almacena ni transmite ningún dato personal a servidores externos. Toda la configuración se guarda localmente en tu dispositivo mediante la API nativa de Chrome.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 1</div>
+      <h2>Datos que NO recopilamos</h2>
+      <p>La extensión WorkBreak no recopila, almacena ni transmite ningún dato personal a servidores externos. En concreto:</p>
+      <ul class="styled">
+        <li>No recopilamos nombres, correos electrónicos ni ningún dato de identificación personal.</li>
+        <li>No accedemos al contenido de las páginas web que visitas.</li>
+        <li>No registramos el historial de navegación.</li>
+        <li>No enviamos telemetría ni estadísticas de uso a servidores externos.</li>
+        <li>No integramos servicios de análisis de terceros (Google Analytics, etc.).</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 2</div>
+      <h2>Datos almacenados localmente</h2>
+      <p>La extensión únicamente almacena la configuración de preferencias del usuario (horario laboral, intervalos, tipo de alerta, etc.) mediante la API <code style="background:rgba(99,102,241,0.15);padding:1px 6px;border-radius:4px;font-size:0.85rem;">chrome.storage.sync</code> de Google Chrome. Estos datos:</p>
+      <ul class="styled">
+        <li>Se guardan en la cuenta de Google del usuario a través del mecanismo nativo de sincronización de Chrome.</li>
+        <li>Nunca son accesibles por el desarrollador ni por terceros.</li>
+        <li>Se usan exclusivamente para reproducir la configuración entre sesiones y dispositivos.</li>
+        <li>Pueden eliminarse en cualquier momento desinstalando la extensión o borrando sus datos desde <code style="background:rgba(99,102,241,0.15);padding:1px 6px;border-radius:4px;font-size:0.85rem;">chrome://extensions</code>.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 3</div>
+      <h2>Permisos utilizados</h2>
+      <p>La extensión solicita los siguientes permisos y su uso es el siguiente:</p>
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th>Permiso</th>
+            <th>Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="perm-name">alarms</td>
+            <td>Programar alertas de pausa con precisión temporal, incluso con Chrome minimizado.</td>
+          </tr>
+          <tr>
+            <td class="perm-name">storage</td>
+            <td>Guardar y sincronizar la configuración del usuario entre sesiones y dispositivos.</td>
+          </tr>
+          <tr>
+            <td class="perm-name">notifications</td>
+            <td>Mostrar una notificación nativa del sistema cuando se selecciona ese modo de alerta.</td>
+          </tr>
+          <tr>
+            <td class="perm-name">tabs</td>
+            <td>Identificar la pestaña activa para mostrar la pantalla de pausa. No se lee el contenido.</td>
+          </tr>
+          <tr>
+            <td class="perm-name">scripting</td>
+            <td>Inyectar la pantalla de pausa sobre la pestaña activa. No se procesa el contenido de la página.</td>
+          </tr>
+          <tr>
+            <td class="perm-name">&lt;all_urls&gt;</td>
+            <td>Permite mostrar la pausa en cualquier pestaña abierta. No se accede ni transmite ningún dato de las páginas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 4</div>
+      <h2>Compartición de datos con terceros</h2>
+      <p>WorkBreak no comparte ningún dato con terceros. No existen acuerdos de monetización, publicidad ni venta de datos asociados a esta extensión.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 5</div>
+      <h2>Seguridad</h2>
+      <p>Al no transmitirse datos fuera del dispositivo del usuario, el riesgo de exposición de información personal es inexistente. Toda la configuración permanece dentro del ecosistema seguro de Google Chrome.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 6</div>
+      <h2>Menores de edad</h2>
+      <p>Esta extensión no está dirigida específicamente a menores de 13 años y no recopila conscientemente datos de menores.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 7</div>
+      <h2>Cambios en esta política</h2>
+      <p>Si en versiones futuras se modificase la forma en que se gestionan los datos, esta política será actualizada y el número de versión lo reflejará. Se recomienda revisarla periódicamente.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Sección 8</div>
+      <h2>Contacto</h2>
+      <p>Para cualquier consulta relacionada con esta Política de Privacidad, puedes contactar al desarrollador a través de la página de soporte de la Chrome Web Store.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 <strong>Ángel Vicedo</strong> · WorkBreak · Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
